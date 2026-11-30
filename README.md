@@ -25,10 +25,12 @@ Consultar a PotterAPI ao clicar no botão **Buscar Livros**, exibir a lista com 
 git clone https://github.com/HenriqueGonzagaDiniz/biblioteca-HarryPotter.git
 cd biblioteca-HarryPotter
 npm install
-ionic serve
+npm start
 ```
 
-A aplicação fica disponível em http://localhost:8100.
+A aplicação fica disponível em http://localhost:4200 (`npm start` roda `ng serve`).
+
+Também é possível usar `ionic serve`, que serve em http://localhost:8100.
 
 Para gerar o build de produção:
 
