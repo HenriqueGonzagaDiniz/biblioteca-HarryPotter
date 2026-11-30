@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 
 import { Livro } from '../models/livro';
 import { LivrosService } from '../services/livros.service';
@@ -16,7 +16,7 @@ export class HomePage {
   carregando = false;
   erro = '';
 
-  constructor(private livrosService: LivrosService) {}
+  constructor(private livrosService: LivrosService, private cdr: ChangeDetectorRef) {}
 
   buscarLivros(): void {
     this.carregando = true;
@@ -25,16 +25,19 @@ export class HomePage {
       next: (livros) => {
         this.livros = livros;
         this.carregando = false;
+        this.cdr.markForCheck();
       },
       error: () => {
         this.erro = 'Não foi possível carregar os livros. Tente novamente.';
         this.carregando = false;
+        this.cdr.markForCheck();
       }
     });
   }
 
   selecionarLivro(livro: Livro): void {
     this.livroSelecionado = livro;
+    this.cdr.markForCheck();
   }
 
   ano(releaseDate: string): string {
